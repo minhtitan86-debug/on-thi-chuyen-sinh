@@ -288,6 +288,8 @@ body {
 }
 .tag-green { background: var(--green-light); color: var(--green-dark); }
 .tag-blue { background: var(--blue-light); color: var(--blue-main); }
+.tag-amber { background: var(--amber-light); color: var(--amber-main); }
+.tag-red { background: var(--red-light); color: var(--red-main); }
 
 .q-text {
   font-size: 1.04rem;
