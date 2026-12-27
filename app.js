@@ -25,6 +25,7 @@
   const quizScoreLive = document.getElementById("quiz-score-live");
   const progressBarFill = document.getElementById("progress-bar-fill");
   const qTopicTag = document.getElementById("q-topic-tag");
+  const qLevelTag = document.getElementById("q-level-tag");
   const qSourceTag = document.getElementById("q-source-tag");
   const qText = document.getElementById("q-text");
   const qVisual = document.getElementById("q-visual");
@@ -134,7 +135,10 @@
       timedSeconds = 15 * 60;
     } else if (mode === "all") {
       pool = shuffle(QUESTIONS);
-      title = "Luyện trọn bộ 30 câu";
+      title = `Luyện trọn bộ ${pool.length} câu`;
+    } else if (mode === "hard") {
+      pool = shuffle(QUESTIONS.filter((q) => q.level === "Vận dụng PTNK"));
+      title = `20 câu Vận dụng PTNK (Đồ thị & Bẫy)`;
     } else if (mode === "mistakes") {
       pool = QUESTIONS.filter((q) => progress.mistakes.includes(q.id));
       if (pool.length === 0) {
@@ -194,6 +198,8 @@
 
     const topicObj = TOPICS.find((t) => t.id === q.topic);
     qTopicTag.textContent = topicObj ? `${topicObj.num} — ${topicObj.title}` : q.topic;
+    qLevelTag.textContent = q.level || "Cơ bản";
+    qLevelTag.className = "tag " + (q.level === "Vận dụng PTNK" ? "tag-red" : q.level === "Thông hiểu" ? "tag-amber" : "tag-green");
     qSourceTag.textContent = q.source;
     qText.textContent = q.text;
 

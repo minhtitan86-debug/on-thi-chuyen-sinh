@@ -3,9 +3,9 @@
 Ứng dụng web tĩnh (HTML/CSS/JS thuần, không cần server hay cài đặt thư viện) giúp học sinh luyện tập trực tiếp trên máy tính, iPad hoặc điện thoại — tập trung **hiểu bản chất cơ chế & đọc biểu đồ/hình ảnh** thay vì học vẹt.
 
 ## Tính năng chính
-- **30 câu hỏi đã kiểm duyệt khoa học** bám sát 4 mục của Phần 1 (kết hợp dạng câu từ PTNK 2024–2026, đề minh họa 2026–2027, đề chuyên Sở).
-- **Hình ảnh & biểu đồ vector SVG trực tiếp trong câu hỏi** (co nguyên sinh lá thài lài tía, biểu đồ tròn chu kì tế bào, đồ thị bão hòa kênh protein, đồ thị enzyme, đồ thị cán cân CO₂, đồ thị DNA chu kì tế bào).
-- **3 chế độ học:** Thi thử bấm giờ (`15 câu / 15 phút`, thang điểm 10), Luyện từng chuyên đề (giải thích ngay), và **Sổ lỗi sai tự động** (`localStorage`).
+- **90 câu hỏi đã kiểm duyệt khoa học 100%** (30 Cơ bản + 40 Thông hiểu + 20 Vận dụng PTNK), phủ kín toàn bộ 4 mục của Phần 1 theo chuẩn GDPT 2018 & PTNK.
+- **7 hình ảnh & biểu đồ vector SVG trực tiếp trong câu hỏi** (co nguyên sinh lá thài lài tía, biểu đồ tròn chu kì tế bào, đồ thị bão hòa kênh protein, đồ thị thẩm thấu khoai tây, đồ thị enzyme & chất ức chế, đồ thị cán cân CO₂, đồ thị DNA chu kì tế bào).
+- **4 chế độ học:** Thi thử bấm giờ (`15 câu / 15 phút`, thang điểm 10), 20 câu Vận dụng PTNK (Đồ thị & Bẫy), Luyện theo chuyên đề/trọn bộ 90 câu (giải thích ngay), và **Sổ lỗi sai tự động** (`localStorage`).
 
 ## Cách đưa lên GitHub Pages (chỉ 3 bước, chạy online ngay)
 1. Tạo 1 repository mới trên GitHub (ví dụ: `on-thi-chuyen-sinh-ptnk`).
