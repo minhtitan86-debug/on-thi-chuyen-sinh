@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Chuyên Sinh PTNK — Phần 1: Tế bào &amp; Đa dạng sinh học</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">PTNK 2026–2027</span>
+        <div>
+          <h1>Training Chuyên Sinh — Phần 1</h1>
+          <p>Tế bào &amp; Đa dạng sinh học • Luyện tư duy cơ chế, không học vẹt</p>
+        </div>
+      </div>
+      <button id="btn-home" class="btn btn-ghost hidden" type="button">← Trang chủ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen">
+      <div class="hero-card">
+        <div class="hero-text">
+          <h2>Chào mừng đến phòng luyện tập Phần 1!</h2>
+          <p>30 câu hỏi trắc nghiệm &amp; đọc biểu đồ/hình ảnh đã kiểm duyệt khoa học, bám sát đề PTNK 2024–2026, đề minh họa và đề chuyên Sở.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-total">30</span>
+            <span class="stat-lbl">Câu hỏi chuẩn</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="stat-mastered">0</span>
+            <span class="stat-lbl">Đã nắm vững</span>
+          </div>
+          <div class="stat-pill stat-warn">
+            <span class="stat-num" id="stat-mistakes">0</span>
+            <span class="stat-lbl">Sổ lỗi sai</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">1. Chọn chế độ luyện tập</h3>
+      <div class="mode-grid">
+        <div class="mode-card mode-primary" data-mode="exam">
+          <div class="mode-icon">⏱️</div>
+          <h4>Thi thử bấm giờ (15 câu / 15 phút)</h4>
+          <p>Trộn ngẫu nhiên đủ 4 chuyên đề + chấm điểm thang 10 như thi thật.</p>
+          <span class="mode-cta">Bắt đầu thi thử →</span>
+        </div>
+        <div class="mode-card" data-mode="all">
+          <div class="mode-icon">🧠</div>
+          <h4>Luyện trọn bộ 30 câu (Giải thích ngay)</h4>
+          <p>Làm từng câu, xem giải thích cơ chế &amp; bẫy đề PTNK ngay lập tức.</p>
+          <span class="mode-cta">Luyện ngay →</span>
+        </div>
+        <div class="mode-card mode-danger" data-mode="mistakes" id="card-mistakes">
+          <div class="mode-icon">📌</div>
+          <h4>Ôn lại Sổ lỗi sai (<span id="mistake-count-inline">0</span> câu)</h4>
+          <p>Tự động gom các câu từng làm sai để làm lại đến khi hiểu bản chất.</p>
+          <span class="mode-cta">Ôn lỗi sai →</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">2. Luyện sâu theo từng Mục của Phần 1</h3>
+      <div class="topic-grid" id="topic-grid"></div>
+
+      <div class="parent-bar">
+        <span><strong>Góc Phụ huynh:</strong> Tiến độ &amp; Sổ lỗi sai được lưu tự động trên trình duyệt này.</span>
+        <button id="btn-reset-progress" class="btn btn-outline-sm" type="button">Đặt lại tiến độ</button>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="screen hidden">
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <span id="quiz-mode-badge" class="badge">Luyện tập</span>
+          <span id="quiz-progress-text" class="progress-text">Câu 1 / 15</span>
+        </div>
+        <div class="quiz-right">
+          <span id="quiz-timer" class="timer hidden">15:00</span>
+          <span id="quiz-score-live" class="score-live">Đúng: 0</span>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+      </div>
+
+      <article class="question-card">
+        <div class="q-tags">
+          <span id="q-topic-tag" class="tag tag-green">Chuyên đề</span>
+          <span id="q-source-tag" class="tag tag-blue">Nguồn</span>
+        </div>
+        <div id="q-text" class="q-text"></div>
+        <div id="q-visual" class="q-visual hidden"></div>
+
+        <div id="options-list" class="options-list"></div>
+
+        <div id="explanation-box" class="explanation-box hidden">
+          <div id="exp-verdict" class="exp-verdict"></div>
+          <div id="exp-body" class="exp-body"></div>
+          <div id="exp-tip" class="exp-tip"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button id="btn-next" class="btn btn-primary hidden" type="button">Câu tiếp theo →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="screen-result" class="screen hidden">
+      <div class="result-card">
+        <div class="result-badge" id="result-grade-badge">Hoàn thành!</div>
+        <div class="result-score-big">
+          <span id="res-score10">0.0</span><small>/ 10</small>
+        </div>
+        <p id="res-summary" class="res-summary"></p>
+        <div class="result-actions">
+          <button id="btn-retry-mistakes" class="btn btn-danger hidden" type="button">Làm lại các câu sai</button>
+          <button id="btn-back-home" class="btn btn-primary" type="button">Về Trang chủ</button>
+        </div>
+      </div>
+
+      <h3 class="section-title">Chi tiết bài làm &amp; Giải thích cơ chế</h3>
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Ứng dụng tự học Chuyên Sinh PTNK (ĐHQG-HCM) — Phần 1: Tế bào &amp; Đa dạng sinh học • Triển khai tĩnh trên GitHub Pages
+    </div>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
